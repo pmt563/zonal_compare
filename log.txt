@@ -1,0 +1,906 @@
+[2m2025-08-04 10:33:41,665[0m [32mINFO[0m [2mdbcfeeder:[0m [32m================ START CONFIGURATION ================[0m
+[2m2025-08-04 10:33:41,666[0m [32mINFO[0m [2mdbcfeeder:[0m config variable and value: None
+[2m2025-08-04 10:33:41,667[0m [32mINFO[0m [2mdbcfeeder:[0m Reading configuration from file: config/dbc_feeder.ini
+[2m2025-08-04 10:33:41,667[0m [34mDEBUG[0m [2mdbcfeeder:[0m using configuration (['config/dbc_feeder.ini']):
+<configparser.ConfigParser object at 0x7fbee55b9c60>
+[2m2025-08-04 10:33:41,667[0m [32mINFO[0m [2mdbcfeeder:[0m DBC2VAL mode is: True
+[2m2025-08-04 10:33:41,667[0m [32mINFO[0m [2mdbcfeeder:[0m VAL2DBC mode is: True
+[2m2025-08-04 10:33:41,668[0m [32mINFO[0m [2mdbcfeeder:[0m Config variable and value: [('server_type', 'kuksa_val_server'), ('mapping', 'mapping/vss_4.0/vss_dbc.json'), ('ip', 'localhost'), ('port', '55555'), ('tls', 'False'), ('dbc2val', 'True'), ('val2dbc', 'True')]
+[2m2025-08-04 10:33:41,668[0m [32mINFO[0m [2mdbcfeeder:[0m Command line arguments: Namespace(config=None, dbcfile=None, dumpfile=None, canport=None, use_j1939=False, use_socketcan=True, canfd=False, mapping=None, dbc_default=None, server_type='kuksa_databroker', strict=True, dbc2val=True, no_dbc2val=False, val2dbc=True, no_val2dbc=False)
+[2m2025-08-04 10:33:41,668[0m [32mINFO[0m [2mdbcfeeder:[0m Using DBC file(s): Model3CAN.dbc
+[2m2025-08-04 10:33:41,668[0m [32mINFO[0m [2mdbcfeeder:[0m Using CAN port: vcan0
+[2m2025-08-04 10:33:41,668[0m [32mINFO[0m [2mdbcfeeder:[0m Using mapping file: mapping/vss_4.0/vss_dbc.json
+[2m2025-08-04 10:33:41,668[0m [32mINFO[0m [2mdbcfeeder:[0m Using DBC default file: dbc_default_values.json
+[2m2025-08-04 10:33:41,669[0m [32mINFO[0m [2mdbcfeeder:[0m Using CAN dump file: None
+[2m2025-08-04 10:33:41,669[0m [32mINFO[0m [2mdbcfeeder:[0m Using J1939: False
+[2m2025-08-04 10:33:41,669[0m [32mINFO[0m [2mdbcfeeder:[0m Using DBC2VAL: True
+[2m2025-08-04 10:33:41,669[0m [32mINFO[0m [2mdbcfeeder:[0m Using VAL2DBC: True
+[2m2025-08-04 10:33:41,669[0m [32mINFO[0m [2mdbcfeeder:[0m Using ELM CAN configuration: []
+[2m2025-08-04 10:33:41,669[0m [32mINFO[0m [2mdbcfeeder:[0m Using server type: kuksa_databroker
+[2m2025-08-04 10:33:41,669[0m [32mINFO[0m [2mdbcfeeder:[0m Using strict DBC parsing: True
+[2m2025-08-04 10:33:41,669[0m [32mINFO[0m [2mdbcfeeder:[0m [31m================ END CONFIGURATION ================[0m
+[2m2025-08-04 10:33:41,669[0m [32mINFO[0m [2mdbcfeeder:[0m Path to token information not given
+[2m2025-08-04 10:33:41,669[0m [32mINFO[0m [2mdbcfeeder:[0m Starting CAN feeder
+[2m2025-08-04 10:33:41,669[0m [32mINFO[0m [2mdbcfeederlib.dbcparser:[0m Reading definitions from bus description file Model3CAN.dbc
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_touchActive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_audioActive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_bluetoothActive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_cellActive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_displayReady is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_displayOn is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_wifiActive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_wifiConnected is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_systemActive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_readyForDrive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_cellConnected is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_vpnActive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_autopilotTrial is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_factoryReset is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_gpsActive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_screenshotActive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_radioActive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,952[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_cellNetworkTechnology is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_cellReceiverPower is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_falseTouchCounter is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_developmentCar is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_cameraActive is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_cellSignalBars is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_pcbTemperature is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name UI_cpuTemperature is being used in multiple CAN messages (ID00CUI_status, ID353UI_status).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name RCM_longitudinalAccel is being used in multiple CAN messages (RCM_inertial2New, ID111RCM_inertial2).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name RCM_lateralAccel is being used in multiple CAN messages (RCM_inertial2New, ID111RCM_inertial2).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name RCM_verticalAccel is being used in multiple CAN messages (RCM_inertial2New, ID111RCM_inertial2).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name RCM_longitudinalAccelQF is being used in multiple CAN messages (RCM_inertial2New, ID111RCM_inertial2).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name RCM_lateralAccelQF is being used in multiple CAN messages (RCM_inertial2New, ID111RCM_inertial2).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name RCM_verticalAccelQF is being used in multiple CAN messages (RCM_inertial2New, ID111RCM_inertial2).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name RCM_inertial2Counter is being used in multiple CAN messages (RCM_inertial2New, ID111RCM_inertial2).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name RCM_inertial2Checksum is being used in multiple CAN messages (RCM_inertial2New, ID111RCM_inertial2).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_batterySupportRequest is being used in multiple CAN messages (ID261_12vBattStatus, ID3A1VCFRONT_vehicleStatus).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name CP_hvChargeStatus is being used in multiple CAN messages (ID13DCP_chargeStatus, ID23DCP_chargeStatus).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name CP_chargeShutdownRequest is being used in multiple CAN messages (ID13DCP_chargeStatus, ID23DCP_chargeStatus).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name CP_acChargeCurrentLimit is being used in multiple CAN messages (ID13DCP_chargeStatus, ID23DCP_chargeStatus).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name CP_vehicleIsoCheckRequired is being used in multiple CAN messages (ID13DCP_chargeStatus, ID23DCP_chargeStatus).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name CP_vehiclePrechargeRequired is being used in multiple CAN messages (ID13DCP_chargeStatus, ID23DCP_chargeStatus).
+[2m2025-08-04 10:33:41,953[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name DIR_dcCableCurrentEst is being used in multiple CAN messages (ID126RearHVStatus, ID7D5DIR_debug).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name DIF_dcCableCurrentEst is being used in multiple CAN messages (ID757DIF_debug, ID1A5FrontHVStatus).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_chargeNeeded is being used in multiple CAN messages (ID261_12vBattStatus, ID2E1VCFRONT_status).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_PCSMia is being used in multiple CAN messages (ID261_12vBattStatus, ID2E1VCFRONT_status).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_IBSFault is being used in multiple CAN messages (ID261_12vBattStatus, ID2E1VCFRONT_status).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_12VOverchargeCounter is being used in multiple CAN messages (ID261_12vBattStatus, ID2E1VCFRONT_status).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_batterySMState is being used in multiple CAN messages (ID261_12vBattStatus, ID2E1VCFRONT_status).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_voltageDropCounter is being used in multiple CAN messages (ID261_12vBattStatus, ID2E1VCFRONT_status).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_voltageFloorReachedCount is being used in multiple CAN messages (ID261_12vBattStatus, ID2E1VCFRONT_status).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_voltageProfile is being used in multiple CAN messages (ID261_12vBattStatus, ID2E1VCFRONT_status).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_reverseBatteryFault is being used in multiple CAN messages (ID261_12vBattStatus, ID2E1VCFRONT_status).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_silentWakeIBSCurrent is being used in multiple CAN messages (ID261_12vBattStatus, ID2E1VCFRONT_status).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Signal name VCFRONT_shortedCellFaultCounter is being used in multiple CAN messages (ID261_12vBattStatus, ID2E1VCFRONT_status).
+[2m2025-08-04 10:33:41,954[0m [33mWARNING[0m [2mdbcfeederlib.dbcparser:[0m Make sure that signals have the same semantics in all CAN messages where they are used
+                to prevent unexpected behaviour when mapping VSS Data Entries to these signals.
+[2m2025-08-04 10:33:41,957[0m [32mINFO[0m [2mdbcfeederlib.dbc2vssmapper:[0m Reading CAN<->VSS mapping definitions from file mapping/vss_4.0/vss_dbc.json
+[2m2025-08-04 10:33:41,957[0m [32mINFO[0m [2mdbcfeederlib.dbc2vssmapper:[0m Reading default CAN signal values from file dbc_default_values.json
+[2m2025-08-04 10:33:41,957[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.ADAS.DMS.IsEnabled has "dbc2vss" property
+[2m2025-08-04 10:33:41,957[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m No transformation definition found for Vehicle.ADAS.DMS.IsEnabled
+[2m2025-08-04 10:33:41,957[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.AngularVelocity.Pitch has "dbc2vss" property
+[2m2025-08-04 10:33:41,957[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.AngularVelocity.Roll has "dbc2vss" property
+[2m2025-08-04 10:33:41,957[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Lights.Backup.IsOn has "dbc2vss" property
+[2m2025-08-04 10:33:41,957[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Lights.Brake.IsActive has "dbc2vss" property
+[2m2025-08-04 10:33:41,957[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling has "dbc2vss" property
+[2m2025-08-04 10:33:41,957[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Lights.DirectionIndicator.Right.IsSignaling has "dbc2vss" property
+[2m2025-08-04 10:33:41,957[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Lights.Fog.Rear.IsOn has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Mirrors.DriverSide.IsHeatingOn has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Mirrors.DriverSide.Pan has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Mirrors.DriverSide.Tilt has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Mirrors.PassengerSide.IsHeatingOn has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Mirrors.PassengerSide.Pan has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Mirrors.PassengerSide.Tilt has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Trunk.Rear.IsOpen has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Body.Windshield.Front.WasherFluid.IsLevelLow has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Cabin.Convertible.Status has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Cabin.Door.Row1.DriverSide.IsOpen has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Cabin.Door.Row2.DriverSide.IsOpen has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Cabin.Seat.Row1.DriverSide.IsBelted has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Chassis.Axle.Row1.Wheel.Left.Brake.IsFluidLevelLow has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Chassis.Axle.Row1.Wheel.Right.Brake.IsFluidLevelLow has "dbc2vss" property
+[2m2025-08-04 10:33:41,958[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Chassis.Axle.Row2.Wheel.Left.Brake.IsFluidLevelLow has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Chassis.Axle.Row2.Wheel.Right.Brake.IsFluidLevelLow has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Chassis.SteeringWheel.Angle has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.OBD.AmbientAirTemperature has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m No transformation definition found for Vehicle.OBD.AmbientAirTemperature
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.OBD.ControlModuleVoltage has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m No transformation definition found for Vehicle.OBD.ControlModuleVoltage
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.OBD.EngineLoad has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Powertrain.ElectricMotor.Temperature has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m No transformation definition found for Vehicle.Powertrain.ElectricMotor.Temperature
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Powertrain.ElectricMotor.Torque has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m No transformation definition found for Vehicle.Powertrain.ElectricMotor.Torque
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Powertrain.TractionBattery.Charging.IsCharging has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Powertrain.Transmission.CurrentGear has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Powertrain.Transmission.IsParkLockEngaged has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [34mDEBUG[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS signal Vehicle.Trailer.IsConnected has "dbc2vss" property
+[2m2025-08-04 10:33:41,959[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Connecting to Data Broker using localhost:55555
+[2m2025-08-04 10:33:41,959[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m No token path specified. KUKSA.val Databroker must run without authentication!
+[2m2025-08-04 10:33:41,960[0m [32mINFO[0m [2mkuksa_client.grpc:[0m No Root CA present, it will not be possible to use a secure connection!
+[2m2025-08-04 10:33:41,960[0m [32mINFO[0m [2mkuksa_client.grpc:[0m Establishing insecure channel
+[2m2025-08-04 10:33:41,964[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetServerInfoResponse: name: "databroker"
+version: "0.5.0"
+
+[2m2025-08-04 10:33:41,965[0m [32mINFO[0m [2mdbcfeeder:[0m Setting up reception of CAN signals
+[2m2025-08-04 10:33:41,965[0m [32mINFO[0m [2mdbcfeeder:[0m Using DBC reader
+[2m2025-08-04 10:33:41,965[0m [32mINFO[0m [2mdbcfeederlib.canreader:[0m Using CAN frame ID whitelist=[{'can_id': 257, 'can_mask': 2047}, {'can_id': 258, 'can_mask': 2047}, {'can_id': 994, 'can_mask': 2047}, {'can_id': 995, 'can_mask': 2047}, {'can_id': 259, 'can_mask': 2047}, {'can_id': 801, 'can_mask': 2047}, {'can_id': 290, 'can_mask': 2047}, {'can_id': 929, 'can_mask': 2047}, {'can_id': 905, 'can_mask': 2047}, {'can_id': 297, 'can_mask': 2047}, {'can_id': 614, 'can_mask': 2047}, {'can_id': 647, 'can_mask': 2047}, {'can_id': 264, 'can_mask': 2047}, {'can_id': 573, 'can_mask': 2047}, {'can_id': 692, 'can_mask': 2047}, {'can_id': 694, 'can_mask': 2047}, {'can_id': 280, 'can_mask': 2047}, {'can_id': 317, 'can_mask': 2047}]
+[2m2025-08-04 10:33:41,965[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Connectivity to data broker changed to: ChannelConnectivity.READY
+[2m2025-08-04 10:33:41,965[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Connected to data broker
+[2m2025-08-04 10:33:41,966[0m [34mDEBUG[0m [2mcan:[0m can config: {'can_filters': [{'can_id': 257, 'can_mask': 2047}, {'can_id': 258, 'can_mask': 2047}, {'can_id': 994, 'can_mask': 2047}, {'can_id': 995, 'can_mask': 2047}, {'can_id': 259, 'can_mask': 2047}, {'can_id': 801, 'can_mask': 2047}, {'can_id': 290, 'can_mask': 2047}, {'can_id': 929, 'can_mask': 2047}, {'can_id': 905, 'can_mask': 2047}, {'can_id': 297, 'can_mask': 2047}, {'can_id': 614, 'can_mask': 2047}, {'can_id': 647, 'can_mask': 2047}, {'can_id': 264, 'can_mask': 2047}, {'can_id': 573, 'can_mask': 2047}, {'can_id': 692, 'can_mask': 2047}, {'can_id': 694, 'can_mask': 2047}, {'can_id': 280, 'can_mask': 2047}, {'can_id': 317, 'can_mask': 2047}], 'fd': False, 'interface': 'socketcan', 'channel': 'vcan0'}
+[2m2025-08-04 10:33:41,967[0m [32mINFO[0m [2mcan.interfaces.socketcan.socketcan:[0m Created a socket
+[2m2025-08-04 10:33:41,967[0m [34mDEBUG[0m [2mcan.interfaces.socketcan.socketcan:[0m Binding socket to channel=vcan0
+[2m2025-08-04 10:33:41,967[0m [34mDEBUG[0m [2mcan.interfaces.socketcan.socketcan:[0m Bound socket.
+[2m2025-08-04 10:33:41,967[0m [32mINFO[0m [2mdbcfeederlib.canclient:[0m Initialized CAN bus on channel: socketcan channel 'vcan0'
+[2m2025-08-04 10:33:41,967[0m [32mINFO[0m [2mdbcfeederlib.dbcreader:[0m Starting to receive CAN messages fom bus
+[2m2025-08-04 10:33:41,968[0m [32mINFO[0m [2mdbcfeederlib.dbcreader:[0m Started CAN bus listener thread Thread-3 (_rx_worker)
+[2m2025-08-04 10:33:41,968[0m [32mINFO[0m [2mdbcfeederlib.dbcreader:[0m Thread id: 140456469968576
+[2m2025-08-04 10:33:41,968[0m [32mINFO[0m [2mdbcfeederlib.canreader:[0m Started CAN bus listener on vcan0
+[2m2025-08-04 10:33:41,968[0m [32mINFO[0m [2mdbcfeeder:[0m Check that datapoints are registered
+[2m2025-08-04 10:33:41,968[0m [32mINFO[0m [2mdbcfeeder:[0m [_runceiver] Thread id 140456461575872, thread name: Thread-4 (_run_receiver)
+[2m2025-08-04 10:33:41,968[0m [32mINFO[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS names in dbc2vss mappings: {'Vehicle.Chassis.Axle.Row1.Wheel.Right.Brake.IsFluidLevelLow', 'Vehicle.Chassis.SteeringWheel.Angle', 'Vehicle.Cabin.Convertible.Status', 'Vehicle.Cabin.Door.Row2.DriverSide.IsOpen', 'Vehicle.Powertrain.TractionBattery.Charging.IsCharging', 'Vehicle.Cabin.Seat.Row1.DriverSide.IsBelted', 'Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling', 'Vehicle.Body.Trunk.Rear.IsOpen', 'Vehicle.Body.Mirrors.DriverSide.Pan', 'Vehicle.Body.Lights.Brake.IsActive', 'Vehicle.Body.Mirrors.DriverSide.Tilt', 'Vehicle.AngularVelocity.Pitch', 'Vehicle.Chassis.Axle.Row2.Wheel.Right.Brake.IsFluidLevelLow', 'Vehicle.Body.Mirrors.PassengerSide.Tilt', 'Vehicle.Body.Lights.Fog.Rear.IsOn', 'Vehicle.Powertrain.ElectricMotor.Torque', 'Vehicle.Powertrain.ElectricMotor.Temperature', 'Vehicle.Body.Lights.Backup.IsOn', 'Vehicle.Chassis.Axle.Row1.Wheel.Left.Brake.IsFluidLevelLow', 'Vehicle.Body.Mirrors.PassengerSide.Pan', 'Vehicle.Chassis.Axle.Row2.Wheel.Left.Brake.IsFluidLevelLow', 'Vehicle.Body.Mirrors.DriverSide.IsHeatingOn', 'Vehicle.OBD.ControlModuleVoltage', 'Vehicle.ADAS.DMS.IsEnabled', 'Vehicle.Body.Lights.DirectionIndicator.Right.IsSignaling', 'Vehicle.OBD.AmbientAirTemperature', 'Vehicle.Body.Mirrors.PassengerSide.IsHeatingOn', 'Vehicle.OBD.EngineLoad', 'Vehicle.Powertrain.Transmission.CurrentGear', 'Vehicle.Trailer.IsConnected', 'Vehicle.AngularVelocity.Roll', 'Vehicle.Cabin.Door.Row1.DriverSide.IsOpen', 'Vehicle.Body.Windshield.Front.WasherFluid.IsLevelLow', 'Vehicle.Powertrain.Transmission.IsParkLockEngaged'}
+[2m2025-08-04 10:33:41,968[0m [32mINFO[0m [2mdbcfeeder:[0m Starting thread for processing VSS Data Entry changes, writing to CAN device vcan0
+[2m2025-08-04 10:33:41,968[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Chassis.Axle.Row1.Wheel.Right.Brake.IsFluidLevelLow is registered
+[2m2025-08-04 10:33:41,968[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Chassis.Axle.Row1.Wheel.Right.Brake.IsFluidLevelLow is registered
+[2m2025-08-04 10:33:41,968[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Chassis.Axle.Row1.Wheel.Right.Brake.IsFluidLevelLow"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,969[0m [34mDEBUG[0m [2mcan:[0m can config: {'fd': False, 'interface': 'socketcan', 'channel': 'vcan0'}
+[2m2025-08-04 10:33:41,969[0m [32mINFO[0m [2mcan.interfaces.socketcan.socketcan:[0m Created a socket
+[2m2025-08-04 10:33:41,969[0m [34mDEBUG[0m [2mcan.interfaces.socketcan.socketcan:[0m Binding socket to channel=vcan0
+[2m2025-08-04 10:33:41,969[0m [34mDEBUG[0m [2mcan.interfaces.socketcan.socketcan:[0m Bound socket.
+[2m2025-08-04 10:33:41,969[0m [32mINFO[0m [2mdbcfeederlib.canclient:[0m Initialized CAN bus on channel: socketcan channel 'vcan0'
+[2m2025-08-04 10:33:41,969[0m [34mDEBUG[0m [2masyncio:[0m Using selector: EpollSelector
+[2m2025-08-04 10:33:41,969[0m [32mINFO[0m [2mdbcfeeder:[0m Waiting for thread: name Thread-4 (_run_receiver) - ID: 140456461575872 to finish
+[2m2025-08-04 10:33:41,969[0m [32mINFO[0m [2mdbcfeederlib.dbc2vssmapper:[0m VSS to DBC entries: dict_keys(['Vehicle.Body.Mirrors.DriverSide.Pan', 'Vehicle.Body.Mirrors.DriverSide.Tilt', 'Vehicle.Body.Trunk.Rear.IsOpen'])
+[2m2025-08-04 10:33:41,969[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Subscribe entry: SubscribeEntry(path='Vehicle.Body.Mirrors.DriverSide.Pan', view=<View.FIELDS: 10>, fields=[<Field.ACTUATOR_TARGET: 3>])
+[2m2025-08-04 10:33:41,970[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Chassis.Axle.Row1.Wheel.Right.Brake.IsFluidLevelLow"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Brake fluid level status. True = Brake fluid level low. False = Brake fluid level OK."
+  }
+}
+
+[2m2025-08-04 10:33:41,970[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Subscribe entry: SubscribeEntry(path='Vehicle.Body.Mirrors.DriverSide.Tilt', view=<View.FIELDS: 10>, fields=[<Field.ACTUATOR_TARGET: 3>])
+[2m2025-08-04 10:33:41,970[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Chassis.Axle.Row1.Wheel.Right.Brake.IsFluidLevelLow is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,970[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Subscribe entry: SubscribeEntry(path='Vehicle.Body.Trunk.Rear.IsOpen', view=<View.FIELDS: 10>, fields=[<Field.ACTUATOR_TARGET: 3>])
+[2m2025-08-04 10:33:41,970[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Chassis.SteeringWheel.Angle is registered
+[2m2025-08-04 10:33:41,970[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Subscribing to entries: [SubscribeEntry(path='Vehicle.Body.Mirrors.DriverSide.Pan', view=<View.FIELDS: 10>, fields=[<Field.ACTUATOR_TARGET: 3>]), SubscribeEntry(path='Vehicle.Body.Mirrors.DriverSide.Tilt', view=<View.FIELDS: 10>, fields=[<Field.ACTUATOR_TARGET: 3>]), SubscribeEntry(path='Vehicle.Body.Trunk.Rear.IsOpen', view=<View.FIELDS: 10>, fields=[<Field.ACTUATOR_TARGET: 3>])]
+[2m2025-08-04 10:33:41,970[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Chassis.SteeringWheel.Angle is registered
+[2m2025-08-04 10:33:41,970[0m [32mINFO[0m [2mkuksa_client.grpc:[0m No Root CA present, it will not be possible to use a secure connection!
+[2m2025-08-04 10:33:41,970[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Chassis.SteeringWheel.Angle"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,970[0m [32mINFO[0m [2mkuksa_client.grpc.aio:[0m Establishing insecure channel
+[2m2025-08-04 10:33:41,970[0m [34mDEBUG[0m [2mgrpc._cython.cygrpc:[0m Using AsyncIOEngine.POLLER as I/O engine
+[2m2025-08-04 10:33:41,971[0m [34mDEBUG[0m [2mkuksa_client.grpc.aio:[0m GetServerInfoRequest: 
+[2m2025-08-04 10:33:41,971[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Chassis.SteeringWheel.Angle"
+  metadata {
+    data_type: DATA_TYPE_INT16
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Steering wheel angle. Positive = degrees to the left. Negative = degrees to the right."
+    unit: "degrees"
+  }
+}
+
+[2m2025-08-04 10:33:41,971[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Chassis.SteeringWheel.Angle is already registered with type INT16
+[2m2025-08-04 10:33:41,971[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Cabin.Convertible.Status is registered
+[2m2025-08-04 10:33:41,971[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Cabin.Convertible.Status is registered
+[2m2025-08-04 10:33:41,971[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Cabin.Convertible.Status"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,972[0m [34mDEBUG[0m [2mkuksa_client.grpc.aio:[0m GetServerInfoResponse: name: "databroker"
+version: "0.5.0"
+
+[2m2025-08-04 10:33:41,972[0m [34mDEBUG[0m [2mkuksa_client.grpc.aio:[0m Connected to server: ServerInfo(name='databroker', version='0.5.0')
+[2m2025-08-04 10:33:41,972[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m SubscribeRequest: entries {
+  path: "Vehicle.Body.Mirrors.DriverSide.Pan"
+  view: VIEW_FIELDS
+  fields: FIELD_ACTUATOR_TARGET
+}
+entries {
+  path: "Vehicle.Body.Mirrors.DriverSide.Tilt"
+  view: VIEW_FIELDS
+  fields: FIELD_ACTUATOR_TARGET
+}
+entries {
+  path: "Vehicle.Body.Trunk.Rear.IsOpen"
+  view: VIEW_FIELDS
+  fields: FIELD_ACTUATOR_TARGET
+}
+
+[2m2025-08-04 10:33:41,972[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Cabin.Convertible.Status"
+  metadata {
+    data_type: DATA_TYPE_STRING
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Roof status on convertible vehicles."
+    value_restriction {
+      string {
+        allowed_values: "UNDEFINED"
+        allowed_values: "CLOSED"
+        allowed_values: "OPEN"
+        allowed_values: "CLOSING"
+        allowed_values: "OPENING"
+        allowed_values: "STALLED"
+      }
+    }
+  }
+}
+
+[2m2025-08-04 10:33:41,972[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Cabin.Convertible.Status is already registered with type STRING
+[2m2025-08-04 10:33:41,972[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Cabin.Door.Row2.DriverSide.IsOpen is registered
+[2m2025-08-04 10:33:41,972[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Cabin.Door.Row2.DriverSide.IsOpen is registered
+[2m2025-08-04 10:33:41,972[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Cabin.Door.Row2.DriverSide.IsOpen"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,972[0m [34mDEBUG[0m [2mkuksa_client.grpc.aio:[0m SubscribeResponse: updates {
+  entry {
+    path: "Vehicle.Body.Mirrors.DriverSide.Pan"
+    metadata {
+    }
+  }
+  fields: FIELD_ACTUATOR_TARGET
+}
+updates {
+  entry {
+    path: "Vehicle.Body.Mirrors.DriverSide.Tilt"
+    metadata {
+    }
+  }
+  fields: FIELD_ACTUATOR_TARGET
+}
+updates {
+  entry {
+    path: "Vehicle.Body.Trunk.Rear.IsOpen"
+    metadata {
+    }
+  }
+  fields: FIELD_ACTUATOR_TARGET
+}
+
+[2m2025-08-04 10:33:41,973[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Received update of length 3
+[2m2025-08-04 10:33:41,973[0m [34mDEBUG[0m [2mdbcfeeder:[0m Processing 3 VSS Data Entry updates
+[2m2025-08-04 10:33:41,973[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Cabin.Door.Row2.DriverSide.IsOpen"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Is door open or closed"
+  }
+}
+
+[2m2025-08-04 10:33:41,973[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Cabin.Door.Row2.DriverSide.IsOpen is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,973[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Powertrain.TractionBattery.Charging.IsCharging is registered
+[2m2025-08-04 10:33:41,973[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Powertrain.TractionBattery.Charging.IsCharging is registered
+[2m2025-08-04 10:33:41,973[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Powertrain.TractionBattery.Charging.IsCharging"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,973[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Powertrain.TractionBattery.Charging.IsCharging"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "True if charging is ongoing. Charging is considered to be ongoing if energy is flowing from charger to vehicle."
+  }
+}
+
+[2m2025-08-04 10:33:41,973[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Powertrain.TractionBattery.Charging.IsCharging is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,973[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Cabin.Seat.Row1.DriverSide.IsBelted is registered
+[2m2025-08-04 10:33:41,973[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Cabin.Seat.Row1.DriverSide.IsBelted is registered
+[2m2025-08-04 10:33:41,973[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Cabin.Seat.Row1.DriverSide.IsBelted"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,974[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Cabin.Seat.Row1.DriverSide.IsBelted"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Is the belt engaged."
+  }
+}
+
+[2m2025-08-04 10:33:41,974[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Cabin.Seat.Row1.DriverSide.IsBelted is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,974[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling is registered
+[2m2025-08-04 10:33:41,974[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling is registered
+[2m2025-08-04 10:33:41,974[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,974[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Indicates if light is signaling or off. True = signaling. False = Off."
+  }
+}
+
+[2m2025-08-04 10:33:41,974[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,974[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Trunk.Rear.IsOpen is registered
+[2m2025-08-04 10:33:41,974[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Trunk.Rear.IsOpen is registered
+[2m2025-08-04 10:33:41,974[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Trunk.Rear.IsOpen"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,975[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Trunk.Rear.IsOpen"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Trunk open or closed. True = Open. False = Closed."
+  }
+}
+
+[2m2025-08-04 10:33:41,975[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Trunk.Rear.IsOpen is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,975[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Mirrors.DriverSide.Pan is registered
+[2m2025-08-04 10:33:41,975[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Mirrors.DriverSide.Pan is registered
+[2m2025-08-04 10:33:41,975[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Mirrors.DriverSide.Pan"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,975[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Mirrors.DriverSide.Pan"
+  metadata {
+    data_type: DATA_TYPE_INT8
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Mirror pan as a percent. 0 = Center Position. 100 = Fully Left Position. -100 = Fully Right Position."
+    unit: "percent"
+    value_restriction {
+      signed {
+        min: -100
+        max: 100
+      }
+    }
+  }
+}
+
+[2m2025-08-04 10:33:41,975[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Mirrors.DriverSide.Pan is already registered with type INT8
+[2m2025-08-04 10:33:41,975[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Lights.Brake.IsActive is registered
+[2m2025-08-04 10:33:41,975[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Lights.Brake.IsActive is registered
+[2m2025-08-04 10:33:41,975[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Lights.Brake.IsActive"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,976[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Lights.Brake.IsActive"
+  metadata {
+    data_type: DATA_TYPE_STRING
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Indicates if break-light is active. INACTIVE means lights are off. ACTIVE means lights are on. ADAPTIVE means that break-light is indicating emergency-breaking."
+    value_restriction {
+      string {
+        allowed_values: "INACTIVE"
+        allowed_values: "ACTIVE"
+        allowed_values: "ADAPTIVE"
+      }
+    }
+  }
+}
+
+[2m2025-08-04 10:33:41,976[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Lights.Brake.IsActive is already registered with type STRING
+[2m2025-08-04 10:33:41,976[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Mirrors.DriverSide.Tilt is registered
+[2m2025-08-04 10:33:41,976[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Mirrors.DriverSide.Tilt is registered
+[2m2025-08-04 10:33:41,976[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Mirrors.DriverSide.Tilt"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,976[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Mirrors.DriverSide.Tilt"
+  metadata {
+    data_type: DATA_TYPE_INT8
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Mirror tilt as a percent. 0 = Center Position. 100 = Fully Upward Position. -100 = Fully Downward Position."
+    unit: "percent"
+    value_restriction {
+      signed {
+        min: -100
+        max: 100
+      }
+    }
+  }
+}
+
+[2m2025-08-04 10:33:41,976[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Mirrors.DriverSide.Tilt is already registered with type INT8
+[2m2025-08-04 10:33:41,976[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.AngularVelocity.Pitch is registered
+[2m2025-08-04 10:33:41,976[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.AngularVelocity.Pitch is registered
+[2m2025-08-04 10:33:41,976[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.AngularVelocity.Pitch"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,977[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.AngularVelocity.Pitch"
+  metadata {
+    data_type: DATA_TYPE_FLOAT
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Vehicle rotation rate along Y (lateral)."
+    unit: "degrees/s"
+  }
+}
+
+[2m2025-08-04 10:33:41,977[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.AngularVelocity.Pitch is already registered with type FLOAT
+[2m2025-08-04 10:33:41,977[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Chassis.Axle.Row2.Wheel.Right.Brake.IsFluidLevelLow is registered
+[2m2025-08-04 10:33:41,977[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Chassis.Axle.Row2.Wheel.Right.Brake.IsFluidLevelLow is registered
+[2m2025-08-04 10:33:41,977[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Chassis.Axle.Row2.Wheel.Right.Brake.IsFluidLevelLow"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,977[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Chassis.Axle.Row2.Wheel.Right.Brake.IsFluidLevelLow"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Brake fluid level status. True = Brake fluid level low. False = Brake fluid level OK."
+  }
+}
+
+[2m2025-08-04 10:33:41,977[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Chassis.Axle.Row2.Wheel.Right.Brake.IsFluidLevelLow is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,977[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Mirrors.PassengerSide.Tilt is registered
+[2m2025-08-04 10:33:41,977[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Mirrors.PassengerSide.Tilt is registered
+[2m2025-08-04 10:33:41,977[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Mirrors.PassengerSide.Tilt"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,978[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Mirrors.PassengerSide.Tilt"
+  metadata {
+    data_type: DATA_TYPE_INT8
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Mirror tilt as a percent. 0 = Center Position. 100 = Fully Upward Position. -100 = Fully Downward Position."
+    unit: "percent"
+    value_restriction {
+      signed {
+        min: -100
+        max: 100
+      }
+    }
+  }
+}
+
+[2m2025-08-04 10:33:41,978[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Mirrors.PassengerSide.Tilt is already registered with type INT8
+[2m2025-08-04 10:33:41,978[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Lights.Fog.Rear.IsOn is registered
+[2m2025-08-04 10:33:41,978[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Lights.Fog.Rear.IsOn is registered
+[2m2025-08-04 10:33:41,978[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Lights.Fog.Rear.IsOn"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,978[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Lights.Fog.Rear.IsOn"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Indicates if light is on or off. True = On. False = Off."
+  }
+}
+
+[2m2025-08-04 10:33:41,978[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Lights.Fog.Rear.IsOn is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,978[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Powertrain.ElectricMotor.Torque is registered
+[2m2025-08-04 10:33:41,978[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Powertrain.ElectricMotor.Torque is registered
+[2m2025-08-04 10:33:41,978[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Powertrain.ElectricMotor.Torque"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,979[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Powertrain.ElectricMotor.Torque"
+  metadata {
+    data_type: DATA_TYPE_INT16
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Current motor torque. Negative values indicate regen mode."
+    unit: "Nm"
+  }
+}
+
+[2m2025-08-04 10:33:41,979[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Powertrain.ElectricMotor.Torque is already registered with type INT16
+[2m2025-08-04 10:33:41,979[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Powertrain.ElectricMotor.Temperature is registered
+[2m2025-08-04 10:33:41,979[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Powertrain.ElectricMotor.Temperature is registered
+[2m2025-08-04 10:33:41,979[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Powertrain.ElectricMotor.Temperature"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,979[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Powertrain.ElectricMotor.Temperature"
+  metadata {
+    data_type: DATA_TYPE_INT16
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Motor temperature."
+    unit: "celsius"
+  }
+}
+
+[2m2025-08-04 10:33:41,979[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Powertrain.ElectricMotor.Temperature is already registered with type INT16
+[2m2025-08-04 10:33:41,979[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Lights.Backup.IsOn is registered
+[2m2025-08-04 10:33:41,979[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Lights.Backup.IsOn is registered
+[2m2025-08-04 10:33:41,979[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Lights.Backup.IsOn"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,980[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Lights.Backup.IsOn"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Indicates if light is on or off. True = On. False = Off."
+  }
+}
+
+[2m2025-08-04 10:33:41,980[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Lights.Backup.IsOn is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,980[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Chassis.Axle.Row1.Wheel.Left.Brake.IsFluidLevelLow is registered
+[2m2025-08-04 10:33:41,980[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Chassis.Axle.Row1.Wheel.Left.Brake.IsFluidLevelLow is registered
+[2m2025-08-04 10:33:41,980[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Chassis.Axle.Row1.Wheel.Left.Brake.IsFluidLevelLow"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,980[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Chassis.Axle.Row1.Wheel.Left.Brake.IsFluidLevelLow"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Brake fluid level status. True = Brake fluid level low. False = Brake fluid level OK."
+  }
+}
+
+[2m2025-08-04 10:33:41,980[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Chassis.Axle.Row1.Wheel.Left.Brake.IsFluidLevelLow is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,980[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Mirrors.PassengerSide.Pan is registered
+[2m2025-08-04 10:33:41,980[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Mirrors.PassengerSide.Pan is registered
+[2m2025-08-04 10:33:41,980[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Mirrors.PassengerSide.Pan"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,981[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Mirrors.PassengerSide.Pan"
+  metadata {
+    data_type: DATA_TYPE_INT8
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Mirror pan as a percent. 0 = Center Position. 100 = Fully Left Position. -100 = Fully Right Position."
+    unit: "percent"
+    value_restriction {
+      signed {
+        min: -100
+        max: 100
+      }
+    }
+  }
+}
+
+[2m2025-08-04 10:33:41,981[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Mirrors.PassengerSide.Pan is already registered with type INT8
+[2m2025-08-04 10:33:41,981[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Chassis.Axle.Row2.Wheel.Left.Brake.IsFluidLevelLow is registered
+[2m2025-08-04 10:33:41,981[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Chassis.Axle.Row2.Wheel.Left.Brake.IsFluidLevelLow is registered
+[2m2025-08-04 10:33:41,981[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Chassis.Axle.Row2.Wheel.Left.Brake.IsFluidLevelLow"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,981[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Chassis.Axle.Row2.Wheel.Left.Brake.IsFluidLevelLow"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Brake fluid level status. True = Brake fluid level low. False = Brake fluid level OK."
+  }
+}
+
+[2m2025-08-04 10:33:41,981[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Chassis.Axle.Row2.Wheel.Left.Brake.IsFluidLevelLow is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,981[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Mirrors.DriverSide.IsHeatingOn is registered
+[2m2025-08-04 10:33:41,981[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Mirrors.DriverSide.IsHeatingOn is registered
+[2m2025-08-04 10:33:41,981[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Mirrors.DriverSide.IsHeatingOn"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,981[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Mirrors.DriverSide.IsHeatingOn"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Mirror Heater on or off. True = Heater On. False = Heater Off."
+  }
+}
+
+[2m2025-08-04 10:33:41,982[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Mirrors.DriverSide.IsHeatingOn is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,982[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.OBD.ControlModuleVoltage is registered
+[2m2025-08-04 10:33:41,982[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.OBD.ControlModuleVoltage is registered
+[2m2025-08-04 10:33:41,982[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.OBD.ControlModuleVoltage"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,982[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.OBD.ControlModuleVoltage"
+  metadata {
+    data_type: DATA_TYPE_FLOAT
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "PID 42 - Control module voltage"
+    unit: "V"
+  }
+}
+
+[2m2025-08-04 10:33:41,982[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.OBD.ControlModuleVoltage is already registered with type FLOAT
+[2m2025-08-04 10:33:41,982[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.ADAS.DMS.IsEnabled is registered
+[2m2025-08-04 10:33:41,982[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.ADAS.DMS.IsEnabled is registered
+[2m2025-08-04 10:33:41,982[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.ADAS.DMS.IsEnabled"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,982[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.ADAS.DMS.IsEnabled"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Indicates if DMS is enabled. True = Enabled. False = Disabled."
+  }
+}
+
+[2m2025-08-04 10:33:41,982[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.ADAS.DMS.IsEnabled is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,982[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Lights.DirectionIndicator.Right.IsSignaling is registered
+[2m2025-08-04 10:33:41,982[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Lights.DirectionIndicator.Right.IsSignaling is registered
+[2m2025-08-04 10:33:41,983[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Lights.DirectionIndicator.Right.IsSignaling"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,983[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Lights.DirectionIndicator.Right.IsSignaling"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Indicates if light is signaling or off. True = signaling. False = Off."
+  }
+}
+
+[2m2025-08-04 10:33:41,983[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Lights.DirectionIndicator.Right.IsSignaling is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,983[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.OBD.AmbientAirTemperature is registered
+[2m2025-08-04 10:33:41,983[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.OBD.AmbientAirTemperature is registered
+[2m2025-08-04 10:33:41,983[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.OBD.AmbientAirTemperature"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,983[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.OBD.AmbientAirTemperature"
+  metadata {
+    data_type: DATA_TYPE_FLOAT
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "PID 46 - Ambient air temperature"
+    unit: "celsius"
+  }
+}
+
+[2m2025-08-04 10:33:41,983[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.OBD.AmbientAirTemperature is already registered with type FLOAT
+[2m2025-08-04 10:33:41,983[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Mirrors.PassengerSide.IsHeatingOn is registered
+[2m2025-08-04 10:33:41,983[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Mirrors.PassengerSide.IsHeatingOn is registered
+[2m2025-08-04 10:33:41,983[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Mirrors.PassengerSide.IsHeatingOn"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,984[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Mirrors.PassengerSide.IsHeatingOn"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Mirror Heater on or off. True = Heater On. False = Heater Off."
+  }
+}
+
+[2m2025-08-04 10:33:41,984[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Mirrors.PassengerSide.IsHeatingOn is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,984[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.OBD.EngineLoad is registered
+[2m2025-08-04 10:33:41,984[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.OBD.EngineLoad is registered
+[2m2025-08-04 10:33:41,984[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.OBD.EngineLoad"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,984[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.OBD.EngineLoad"
+  metadata {
+    data_type: DATA_TYPE_FLOAT
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "PID 04 - Engine load in percent - 0 = no load, 100 = full load"
+    unit: "percent"
+  }
+}
+
+[2m2025-08-04 10:33:41,984[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.OBD.EngineLoad is already registered with type FLOAT
+[2m2025-08-04 10:33:41,984[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Powertrain.Transmission.CurrentGear is registered
+[2m2025-08-04 10:33:41,984[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Powertrain.Transmission.CurrentGear is registered
+[2m2025-08-04 10:33:41,984[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Powertrain.Transmission.CurrentGear"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,985[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Powertrain.Transmission.CurrentGear"
+  metadata {
+    data_type: DATA_TYPE_INT8
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "The current gear. 0=Neutral, 1/2/..=Forward, -1/-2/..=Reverse."
+  }
+}
+
+[2m2025-08-04 10:33:41,985[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Powertrain.Transmission.CurrentGear is already registered with type INT8
+[2m2025-08-04 10:33:41,985[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Trailer.IsConnected is registered
+[2m2025-08-04 10:33:41,985[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Trailer.IsConnected is registered
+[2m2025-08-04 10:33:41,985[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Trailer.IsConnected"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,985[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Trailer.IsConnected"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Signal indicating if trailer is connected or not."
+  }
+}
+
+[2m2025-08-04 10:33:41,985[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Trailer.IsConnected is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,985[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.AngularVelocity.Roll is registered
+[2m2025-08-04 10:33:41,985[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.AngularVelocity.Roll is registered
+[2m2025-08-04 10:33:41,985[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.AngularVelocity.Roll"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,986[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.AngularVelocity.Roll"
+  metadata {
+    data_type: DATA_TYPE_FLOAT
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Vehicle rotation rate along X (longitudinal)."
+    unit: "degrees/s"
+  }
+}
+
+[2m2025-08-04 10:33:41,986[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.AngularVelocity.Roll is already registered with type FLOAT
+[2m2025-08-04 10:33:41,986[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Cabin.Door.Row1.DriverSide.IsOpen is registered
+[2m2025-08-04 10:33:41,986[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Cabin.Door.Row1.DriverSide.IsOpen is registered
+[2m2025-08-04 10:33:41,986[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Cabin.Door.Row1.DriverSide.IsOpen"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,986[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Cabin.Door.Row1.DriverSide.IsOpen"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Is door open or closed"
+  }
+}
+
+[2m2025-08-04 10:33:41,986[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Cabin.Door.Row1.DriverSide.IsOpen is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,986[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Body.Windshield.Front.WasherFluid.IsLevelLow is registered
+[2m2025-08-04 10:33:41,986[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Body.Windshield.Front.WasherFluid.IsLevelLow is registered
+[2m2025-08-04 10:33:41,986[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Body.Windshield.Front.WasherFluid.IsLevelLow"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,986[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Body.Windshield.Front.WasherFluid.IsLevelLow"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_SENSOR
+    description: "Low level indication for washer fluid. True = Level Low. False = Level OK."
+  }
+}
+
+[2m2025-08-04 10:33:41,986[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Body.Windshield.Front.WasherFluid.IsLevelLow is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,986[0m [34mDEBUG[0m [2mdbcfeeder:[0m Checking if signal Vehicle.Powertrain.Transmission.IsParkLockEngaged is registered
+[2m2025-08-04 10:33:41,986[0m [34mDEBUG[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Checking if signal Vehicle.Powertrain.Transmission.IsParkLockEngaged is registered
+[2m2025-08-04 10:33:41,987[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetRequest: entries {
+  path: "Vehicle.Powertrain.Transmission.IsParkLockEngaged"
+  view: VIEW_METADATA
+  fields: FIELD_METADATA
+}
+
+[2m2025-08-04 10:33:41,987[0m [34mDEBUG[0m [2mkuksa_client.grpc:[0m GetResponse: entries {
+  path: "Vehicle.Powertrain.Transmission.IsParkLockEngaged"
+  metadata {
+    data_type: DATA_TYPE_BOOLEAN
+    entry_type: ENTRY_TYPE_ACTUATOR
+    description: "Is the transmission park lock engaged or not. False = Disengaged. True = Engaged."
+  }
+}
+
+[2m2025-08-04 10:33:41,987[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Vehicle.Powertrain.Transmission.IsParkLockEngaged is already registered with type BOOLEAN
+[2m2025-08-04 10:33:41,987[0m [32mINFO[0m [2mdbcfeeder:[0m Starting to process CAN signals
+[2m2025-08-04 10:33:42,969[0m [32mINFO[0m [2mdbcfeederlib.canclient:[0m Received message from bus[channel: socketcan channel 'vcan0']: None
+[2m2025-08-04 10:33:43,970[0m [32mINFO[0m [2mdbcfeederlib.canclient:[0m Received message from bus[channel: socketcan channel 'vcan0']: None
+[2m2025-08-04 10:33:44,971[0m [32mINFO[0m [2mdbcfeederlib.canclient:[0m Received message from bus[channel: socketcan channel 'vcan0']: None
+[2m2025-08-04 10:33:45,972[0m [32mINFO[0m [2mdbcfeederlib.canclient:[0m Received message from bus[channel: socketcan channel 'vcan0']: None
+^C[2m2025-08-04 10:33:46,367[0m [32mINFO[0m [2mdbcfeeder:[0m Received signal 2, stopping...
+[2m2025-08-04 10:33:46,367[0m [32mINFO[0m [2mdbcfeeder:[0m Shutting down...
+[2m2025-08-04 10:33:46,367[0m [32mINFO[0m [2mdbcfeederlib.canreader:[0m Stopping CAN bus listener on vcan0
+[2m2025-08-04 10:33:46,367[0m [34mDEBUG[0m [2mcan.interfaces.socketcan.socketcan:[0m Closing raw can socket
+[2m2025-08-04 10:33:46,367[0m [32mINFO[0m [2mdbcfeederlib.canclient:[0m Shutting down CAN bus on channel: socketcan channel 'vcan0'
+[2m2025-08-04 10:33:46,367[0m [32mINFO[0m [2mdbcfeederlib.dbcreader:[0m Stopped CAN bus listener thread MainThread
+[2m2025-08-04 10:33:46,367[0m [32mINFO[0m [2mdbcfeederlib.databrokerclientwrapper:[0m Stopping databroker client
+[2m2025-08-04 10:33:46,415[0m [34mDEBUG[0m [2mcan.interfaces.socketcan.socketcan:[0m Closing raw can socket
+[2m2025-08-04 10:33:46,415[0m [32mINFO[0m [2mdbcfeederlib.canclient:[0m Shutting down CAN bus on channel: socketcan channel 'vcan0'
+[2m2025-08-04 10:33:46,415[0m [32mINFO[0m [2mdbcfeeder:[0m Received signal 2, stopping...
+[2m2025-08-04 10:33:46,415[0m [33mWARNING[0m [2mdbcfeeder:[0m Shutting down now!
+[2m2025-08-04 10:33:46,974[0m [31mERROR[0m [2mdbcfeederlib.canclient:[0m Error while waiting for recv from CAN
+Traceback (most recent call last):
+  File "can/interfaces/socketcan/socketcan.py", line 531, in capture_message
+OSError: [Errno 9] Bad file descriptor
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "dbcfeederlib/canclient.py", line 42, in recv
+  File "can/bus.py", line 121, in recv
+  File "can/interfaces/socketcan/socketcan.py", line 744, in _recv_internal
+  File "can/interfaces/socketcan/socketcan.py", line 539, in capture_message
+can.exceptions.CanOperationError: Error receiving: Bad file descriptor [Error Code 9]
+[2m2025-08-04 10:33:46,974[0m [32mINFO[0m [2mdbcfeederlib.dbcreader:[0m Stopped receiving CAN messages from bus
+^C^C^C
+
+
+

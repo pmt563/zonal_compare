@@ -69,12 +69,14 @@ class ServerClientWrapper(clientwrapper.ClientWrapper):
 
     def is_connected(self) -> bool:
         # This one is quite unreliable, see https://github.com/eclipse/kuksa.val/issues/523
+        log.info("Check if connected to KUKSA.val server")
         if self._kuksa is None:
             log.error("is_connected called before client has been started")
             return False
         return self._kuksa.checkConnection()
 
     def is_signal_defined(self, vss_name: str) -> bool:
+        log.info("Check if the signal is registered. If not log an error. In the future this method may try register signals that are not yet registered. The arguments data_type and description are kept for that purpose. Returns True if check succeeds.")
         if self._kuksa is None:
             log.error("is_signal_defined called before client has been started")
             return False
@@ -94,6 +96,7 @@ class ServerClientWrapper(clientwrapper.ClientWrapper):
         Like an a bool VSS signal both be fed as a Python bool and a string representing json true/false value
         (possibly with correct case)
         """
+        log.info("Update datapoint. Supported format for value is still a bit unclear/undefined. Like an a bool VSS signal both be fed as a Python bool and a string representing json true/false value (possibly with correct case)")
         if self._kuksa is None:
             log.error("update_datapoint called before client has been started")
             return False

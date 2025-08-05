@@ -36,6 +36,9 @@ import time
 
 from signal import SIGINT, SIGTERM, signal
 from typing import Any, Dict, List, Optional, Set
+#
+from colorama import Fore, Style
+#
 
 from cantools.database import Message
 from kuksa_client.grpc import EntryUpdate  # type: ignore
@@ -149,6 +152,7 @@ class Feeder:
             receiver = threading.Thread(target=self._run_receiver)
             receiver.start()
             threads.append(receiver)
+            log.info("[_runceiver] Thread id %s, thread name: %s", receiver.ident, receiver.name)
 
         if not self._vss2dbc_enabled:
             log.info("Mapping of VSS Data Entries to CAN signals is disabled.")
@@ -173,6 +177,7 @@ class Feeder:
 
         # Wait for all of them to finish
         for thread in threads:
+            log.info("Waiting for thread: name %s - ID: %s to finish", thread.name, thread.ident)
             thread.join()
 
     def stop(self):
@@ -238,8 +243,12 @@ class Feeder:
                 queue_size = self._dbc2vss_queue.qsize()
                 if queue_size > queue_max_size:
                     queue_max_size = queue_size
+                
                 vss_observation = self._dbc2vss_queue.get(timeout=1)
+                log.info("[_run_reveiver] VSS observation: %s", vss_observation)
                 vss_mapping = self._mapper.get_dbc2vss_mapping(vss_observation.dbc_name, vss_observation.vss_name)
+                log.info("[_run_receiver] Found mapping for %s to %s: %s",
+                         vss_observation.dbc_name, vss_observation.vss_name, vss_mapping)
                 value = vss_mapping.transform_value(vss_observation.raw_value)
                 if value is None:
                     log.warning(
@@ -299,6 +308,10 @@ class Feeder:
             messages_to_send: Set[Message] = set()
             for signal_name in dbc_signal_names:
                 messages_to_send.update(self._mapper.get_messages_for_signal(signal_name))
+                log.info(
+                    "Found %d messages for signal %s",
+                    len(messages_to_send), signal_name
+                )
 
             for message_definition in messages_to_send:
                 log.debug(
@@ -306,7 +319,12 @@ class Feeder:
                     message_definition.name, message_definition.frame_id
                 )
                 sig_dict = self._mapper.get_value_dict(message_definition.frame_id)
+                log.info(
+                    "Sending CAN message %s with frame ID %#x, signals: %s",
+                    message_definition.name, message_definition.frame_id, sig_dict
+                )
                 data = message_definition.encode(sig_dict)
+                log.info("Encoded data for CAN message %s: %s", message_definition.name, data)
                 self._canclient.send(arbitration_id=message_definition.frame_id, data=data)
 
     async def _run_subscribe(self):
@@ -470,12 +488,19 @@ def _get_command_line_args_parser() -> argparse.ArgumentParser:
                         help="Monitor mapped signals in KUKSA.val and send to CAN")
     parser.add_argument('--no-val2dbc', action='store_true',
                         help="Do not monitor mapped signals in KUKSA.val")
-
+    log.info("config variable and value: %s", parser.parse_known_args()[0].config)
     return parser
 
+def log_stage_separator(stage_name, is_start=True):
+    color = Fore.GREEN if is_start else Fore.RED
+    keyword = "START" if is_start else "END"
+    separator = f"{color}================ {keyword} {stage_name} ================{Style.RESET_ALL}"
+    log.info(separator)
 
 def main(argv):
     """Main entrypoint for dbcfeeder"""
+    ##############
+    log_stage_separator("CONFIGURATION", is_start=True)
     parser = _get_command_line_args_parser()
     args = parser.parse_args()
     config = _parse_config(args.config)
@@ -569,8 +594,24 @@ def main(argv):
         if not config.has_section(CONFIG_SECTION_ELMCAN):
             parser.error("Cannot use elmcan without configuration in [elmcan] section!")
         elmcan_config = config[CONFIG_SECTION_ELMCAN]
+    ############
+    log.info("Config variable and value: %s", config.items(CONFIG_SECTION_GENERAL))
+    log.info("Command line arguments: %s", args)
+    log.info("Using DBC file(s): %s", dbcfile)
+    log.info("Using CAN port: %s", canport)
+    log.info("Using mapping file: %s", mappingfile)
+    log.info("Using DBC default file: %s", dbc_default)
+    log.info("Using CAN dump file: %s", candumpfile)
+    log.info("Using J1939: %s", use_j1939)
+    log.info("Using DBC2VAL: %s", use_dbc2val)
+    log.info("Using VAL2DBC: %s", use_val2dbc)
+    log.info("Using ELM CAN configuration: %s", elmcan_config)
+    log.info("Using server type: %s", args.server_type or config.get(CONFIG_SECTION_GENERAL, "server_type", fallback=ServerType.KUKSA_VAL_SERVER.name))
+    log.info("Using strict DBC parsing: %s", args.strict)
+    log_stage_separator("CONFIGURATION", is_start=False)
 
     kuksa_val_client = _get_kuksa_val_client(args, config)
+
     feeder = Feeder(kuksa_val_client, elmcan_config, dbc2vss=use_dbc2val, vss2dbc=use_val2dbc)
 
     def signal_handler(signal_received, *_):
@@ -583,6 +624,7 @@ def main(argv):
 
         feeder.stop()
 
+    
     signal(SIGINT, signal_handler)
     signal(SIGTERM, signal_handler)
 
@@ -597,7 +639,6 @@ def main(argv):
         use_strict_parsing=args.strict,
         can_fd=args.canfd
     )
-
     return 0
 
 

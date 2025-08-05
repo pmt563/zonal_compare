@@ -29,15 +29,18 @@ class CANClient:
     def __init__(self, *args, **kwargs):
         # pylint: disable=abstract-class-instantiated
         self._bus = can.interface.Bus(*args, **kwargs)
+        log.info("Initialized CAN bus on channel: %s", self._bus.channel_info)
 
     def stop(self):
         """Shut down CAN bus."""
         self._bus.shutdown()
+        log.info("Shutting down CAN bus on channel: %s", self._bus.channel_info)
 
     def recv(self, timeout: int = 1) -> Optional[canmessage.CANMessage]:
         """Receive message from CAN bus."""
         try:
             msg = self._bus.recv(timeout)
+            log.info("Received message from bus[channel: %s]: %s", self._bus.channel_info, msg)
         except can.CanError:
             msg = None
             if self._bus:
@@ -48,12 +51,14 @@ class CANClient:
 
         if msg:
             canmsg = canmessage.CANMessage(msg)
+            log.info("Converted CAN message from bus to CAN message struct: [ID]: %s - [data]: %s", canmsg.get_arbitration_id(), canmsg.get_data())
             return canmsg
         return None
 
     def send(self, arbitration_id, data):
         """Write message to CAN bus."""
         msg = can.Message(arbitration_id=arbitration_id, data=data)
+        log.info("Sending message [channel: %s]: %s", self._bus.channel_info, msg)
         try:
             self._bus.send(msg)
             if log.isEnabledFor(logging.DEBUG):

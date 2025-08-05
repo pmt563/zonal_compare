@@ -496,6 +496,7 @@ class Mapper(DBCParser):
 
     def get_vss2dbc_entries(self) -> KeysView[str]:
         """Get all VSS Data Entry paths for which a mapping to a CAN signal name exists."""
+        log.info("VSS to DBC entries: %s", self._vss2dbc_mapping.keys())
         return self._vss2dbc_mapping.keys()
 
     def get_vss_names(self) -> Set[str]:
@@ -504,6 +505,7 @@ class Mapper(DBCParser):
         for entry in self._dbc2vss_mapping.values():
             for vss_mapping in entry:
                 vss_names.add(vss_mapping.vss_name)
+        log.info("VSS names in dbc2vss mappings: %s", vss_names.union(self._vss2dbc_mapping.keys()))
         return vss_names.union(self._vss2dbc_mapping.keys())
 
     def has_dbc2vss_mapping(self) -> bool:

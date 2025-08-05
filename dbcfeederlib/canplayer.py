@@ -48,7 +48,7 @@ class CANplayer:
     def _process_log(self):
         # using MessageSync in order to consider timestamps of CAN messages
         # and the delays between them
-
+        log.info("Replaying messages from CAN log file %s", self._dumpfile)
         messages = can.LogReader(self._dumpfile)
         log_reader = can.MessageSync(messages=messages, timestamps=True)
         for msg in log_reader:

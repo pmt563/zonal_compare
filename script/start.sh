@@ -65,21 +65,23 @@ fi
 cd "$CAN_PROVIDER_DIR" || exit 1
 
 # Run all processes in separate gnome-terminal tabs
-# Tab 1: CAN Monitor (candump)
-gnome-terminal --tab --title="CAN_monitor" -- bash -c "candump vcan0; exec bash"
-echo "Created tab to monitor CAN node!"
 
-# Tab 2: CAN Replay
-gnome-terminal --tab --title="Reader" -- bash -c "source venv/bin/activate && python replay_candump.py -I fake_enum_candump.log -c vcan0 -s elmcan -g 100 -l -v; exec bash"
-echo "Replaying CAN message in fake_candump.log..."
 
 # Tab 3: Broker
 gnome-terminal --tab --title="Broker" -- bash -c "podman run --rm -it --network host ghcr.io/eclipse-kuksa/kuksa-databroker:latest --insecure; exec bash"
 
 # Tab 4: Zonal
-gnome-terminal --tab --title="Zonal" -- bash -c "podman run --rm -it --net=host -e LOG_LEVEL=DEBUG -v $(pwd)/vss_dbc.json:/config/vss_dbc.json:Z can-provider:latest --val2dbc --dbc2val --use-socketcan; exec bash"
+gnome-terminal --tab --title="Zonal" -- bash -c "podman run --rm -it --net=host -e LOG_LEVEL=DEBUG -v $(pwd)/vss_dbc.json:/config/vss_dbc.json:Z zonal:latest --val2dbc --dbc2val --use-socketcan --server-type kuksa_databroker; exec bash"
 
 # Tab 5: Broker CLI
 gnome-terminal --tab --title="Broker CLI" -- bash -c "sleep 3 && podman run --rm -it --network host ghcr.io/eclipse-kuksa/kuksa-databroker-cli:latest --server 127.0.0.1:55555; exec bash"
 
 echo "All processes started in separate terminal tabs."
+
+# Tab 1: CAN Monitor (candump)
+gnome-terminal --tab --title="CAN_monitor" -- bash -c "candump vcan0; exec bash"
+echo "Created tab to monitor CAN node!"
+
+# Tab 2: CAN Replay
+gnome-terminal --tab --title="Reader" -- bash -c "source venv/bin/activate && python replay_candump.py -I fake_enum_candump.log -c vcan0 -s elmcan -g 1000 -l -v; exec bash"
+echo "Replaying CAN message in fake_candump.log..."
